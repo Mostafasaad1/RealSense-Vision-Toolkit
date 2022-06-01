@@ -1,15 +1,35 @@
 import time
 import numpy as np
+import sys
+import os
+
+# Try relative imports first (for when running as module)
+try:
+    from ..config.settings import ROBOT_UPDATE_INTERVAL
+    RELATIVE_IMPORTS_WORK = True
+except ImportError:
+    # Fallback to absolute imports (for when running scripts directly)
+    try:
+        # Add parent directories to path
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        parent_dir = os.path.dirname(current_dir)
+        grandparent_dir = os.path.dirname(parent_dir)
+        sys.path.extend([parent_dir, grandparent_dir])
+        
+        from config.settings import ROBOT_UPDATE_INTERVAL
+    except ImportError:
+        # Final fallback - use defaults
+        ROBOT_UPDATE_INTERVAL = 0.1
 
 class RobotController:
-    def __init__(self, update_interval=0.1):
+    def __init__(self, update_interval=None):
         """
         Initialize the RobotController.
         
         Args:
             update_interval: Time interval between robot updates in seconds
         """
-        self.update_interval = update_interval
+        self.update_interval = update_interval or ROBOT_UPDATE_INTERVAL
         self.target_position = None
         self.last_update_time = 0
         self.robot = None

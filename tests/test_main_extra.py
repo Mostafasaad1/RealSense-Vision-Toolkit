@@ -2,9 +2,11 @@ import pytest
 import numpy as np
 import sys
 import os
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from src.utils.image_utils import resize_image, convert_to_grayscale, apply_gaussian_blur
+# Add src to path for proper imports
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+
+from utils.image_utils import resize_image, convert_to_grayscale, apply_gaussian_blur
 
 def test_image_utils():
     """Test image utility functions."""

@@ -3,7 +3,9 @@ import numpy as np
 import cv2
 import sys
 import os
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
+
+# Add src to path for proper imports
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from cube_detection.cube_detector import CubeDetector
 from cube_detection.color_based_detection import ColorBasedDetector
@@ -29,9 +31,6 @@ def test_color_based_detection():
     # Create a test image with a blue object
     test_image = np.zeros((100, 100, 3), dtype=np.uint8)
     test_image[30:70, 30:70] = [255, 0, 0]  # Blue square
-    
-    # Convert BGR to HSV for testing
-    hsv_image = cv2.cvtColor(test_image, cv2.COLOR_BGR2HSV)
     
     # Test detection with blue color range
     detector.lower_bound = np.array([100, 50, 50])

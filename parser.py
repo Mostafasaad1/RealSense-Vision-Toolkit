@@ -11,6 +11,7 @@ FILE_HEADER_RE = re.compile(r"^###\s+(.+)$")
 # Capture any fenced code block (```python ... ```, ```yaml ... ```, or ``` ... ```)
 CODE_BLOCK_RE = re.compile(r"```(?:\w+)?\n(.*?)```", re.DOTALL)
 
+
 def extract_code_blocks(readme_path):
     """Parse README and return mapping {filepath: code_content}"""
     with open(readme_path, "r", encoding="utf-8") as f:

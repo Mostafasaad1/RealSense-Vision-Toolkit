@@ -1,9 +1,11 @@
 import pytest
 import sys
 import os
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from src.robot_controller import RobotController
+# Add src to path for proper imports
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+
+from robot_controller import RobotController
 
 def test_robot_controller_initialization():
     """Test RobotController initialization."""
