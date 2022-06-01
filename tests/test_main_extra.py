@@ -1,0 +1,31 @@
+import pytest
+import numpy as np
+import sys
+import os
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
+
+from src.utils.image_utils import resize_image, convert_to_grayscale, apply_gaussian_blur
+
+def test_image_utils():
+    """Test image utility functions."""
+    # Create test image
+    test_image = np.random.randint(0, 255, (100, 100, 3), dtype=np.uint8)
+    
+    # Test resize
+    resized = resize_image(test_image, 50, 50)
+    assert resized.shape[:2] == (50, 50)
+    
+    # Test grayscale conversion
+    gray = convert_to_grayscale(test_image)
+    assert len(gray.shape) == 2
+    
+    # Test gaussian blur
+    blurred = apply_gaussian_blur(test_image)
+    assert blurred.shape == test_image.shape
+
+def test_edge_cases():
+    """Test edge cases for utility functions."""
+    # Test with None input
+    assert resize_image(None, 50, 50) is None
+    assert convert_to_grayscale(None) is None
+    assert apply_gaussian_blur(None) is None
