@@ -1,12 +1,15 @@
-from utils.image_utils import resize_image, convert_to_grayscale, apply_gaussian_blur
-from stereo_vision.stereo_matcher import StereoMatcher
+import os
+import sys
+
+import cv2
+import numpy as np
+import pytest
+
 from aruco_detection.aruco_detector import ArucoDetector
 from cube_detection.cube_detector import CubeDetector
-import pytest
-import numpy as np
-import cv2
-import sys
-import os
+from stereo_vision.stereo_matcher import StereoMatcher
+from utils.image_utils import (apply_gaussian_blur, convert_to_grayscale,
+                               resize_image)
 
 # Add src to path for proper imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))

@@ -1,8 +1,9 @@
+import os
+import sys
+
 import cv2
 import numpy as np
 import pyrealsense2 as rs
-import sys
-import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
 

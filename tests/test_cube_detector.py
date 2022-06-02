@@ -1,10 +1,12 @@
+import os
+import sys
+
+import cv2
+import numpy as np
+import pytest
+
 from cube_detection.color_based_detection import ColorBasedDetector
 from cube_detection.cube_detector import CubeDetector
-import pytest
-import numpy as np
-import cv2
-import sys
-import os
 
 # Add src to path for proper imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))

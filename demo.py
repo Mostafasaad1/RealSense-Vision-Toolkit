@@ -1,10 +1,12 @@
-from src.stereo_vision.stereo_matcher import StereoMatcher
-from src.aruco_detection.aruco_detector import ArucoDetector
-from src.cube_detection.cube_detector import CubeDetector
+import os
+import sys
+
 import cv2
 import numpy as np
-import sys
-import os
+
+from src.aruco_detection.aruco_detector import ArucoDetector
+from src.cube_detection.cube_detector import CubeDetector
+from src.stereo_vision.stereo_matcher import StereoMatcher
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
 

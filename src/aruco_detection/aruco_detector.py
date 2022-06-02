@@ -1,7 +1,8 @@
+import os
+import sys
+
 import cv2
 import numpy as np
-import sys
-import os
 
 # Try relative imports first (for when running as module)
 try:

@@ -1,8 +1,9 @@
-import pytest
-import os
-import sys
 import ast
 import glob
+import os
+import sys
+
+import pytest
 
 
 def test_project_structure():

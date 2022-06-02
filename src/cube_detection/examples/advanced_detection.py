@@ -1,9 +1,11 @@
-from src.cube_detection.cube_detector import CubeDetector
+import os
+import sys
+
 import cv2
 import numpy as np
 import pyrealsense2 as rs
-import sys
-import os
+
+from src.cube_detection.cube_detector import CubeDetector
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
 

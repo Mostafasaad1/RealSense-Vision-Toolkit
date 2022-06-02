@@ -1,9 +1,14 @@
-from robot_controller import RobotController
-from cube_detection.cube_detector import CubeDetector
-import cv2
-import time
-import sys
+# Standard library imports
 import os
+import sys
+import time
+
+# Third-party imports
+import cv2
+import numpy as np
+
+from cube_detection.cube_detector import CubeDetector
+from robot_controller import RobotController
 
 sys.path.append(os.path.dirname(__file__))
 

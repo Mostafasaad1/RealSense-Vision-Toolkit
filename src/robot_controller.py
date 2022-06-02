@@ -1,11 +1,13 @@
-import time
-import numpy as np
-import sys
 import os
+import sys
+import time
+
+import numpy as np
 
 # Try relative imports first (for when running as module)
 try:
-    from ..config.settings import ROBOT_UPDATE_INTERVAL
+    # from ..config.settings import ROBOT_UPDATE_INTERVAL
+    from config.settings import ROBOT_UPDATE_INTERVAL
     RELATIVE_IMPORTS_WORK = True
 except ImportError:
     # Fallback to absolute imports (for when running scripts directly)

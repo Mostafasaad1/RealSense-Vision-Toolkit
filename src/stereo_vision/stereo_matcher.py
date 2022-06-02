@@ -1,11 +1,13 @@
+import os
+import sys
+
 import cv2
 import numpy as np
-import sys
-import os
 
 # Try relative imports first (for when running as module)
 try:
-    from ...config.settings import STEREO_NUM_DISPARITIES, STEREO_BLOCK_SIZE
+    # from ...config.settings import STEREO_NUM_DISPARITIES, STEREO_BLOCK_SIZE
+    from config.settings import STEREO_BLOCK_SIZE, STEREO_NUM_DISPARITIES
     RELATIVE_IMPORTS_WORK = True
 except ImportError:
     # Fallback to absolute imports (for when running scripts directly)
@@ -16,7 +18,7 @@ except ImportError:
         grandparent_dir = os.path.dirname(parent_dir)
         sys.path.extend([parent_dir, grandparent_dir])
 
-        from config.settings import STEREO_NUM_DISPARITIES, STEREO_BLOCK_SIZE
+        from config.settings import STEREO_BLOCK_SIZE, STEREO_NUM_DISPARITIES
     except ImportError:
         # Final fallback - use defaults
         STEREO_NUM_DISPARITIES = 16

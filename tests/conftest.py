@@ -1,8 +1,9 @@
-import pytest
+import os
+import sys
+
 import cv2
 import numpy as np
-import sys
-import os
+import pytest
 
 # Add src to path for proper imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))

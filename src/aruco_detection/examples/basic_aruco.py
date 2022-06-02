@@ -1,8 +1,10 @@
-from src.aruco_detection.aruco_detector import ArucoDetector
+import os
+import sys
+
 import cv2
 import numpy as np
-import sys
-import os
+
+from src.aruco_detection.aruco_detector import ArucoDetector
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
 

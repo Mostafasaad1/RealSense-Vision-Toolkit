@@ -1,7 +1,8 @@
+import os
+import sys
+
 import cv2
 import numpy as np
-import sys
-import os
 
 # Try to import RealSense
 try:
@@ -13,8 +14,10 @@ except ImportError:
 
 # Try relative imports first (for when running as module)
 try:
-    from ..utils.image_utils import convert_to_grayscale
-    from ...config.settings import SIMULATE_HARDWARE
+    # from ..utils.image_utils import convert_to_grayscale
+    # from ...config.settings import SIMULATE_HARDWARE
+    from config.settings import SIMULATE_HARDWARE
+    from utils.image_utils import convert_to_grayscale
     RELATIVE_IMPORTS_WORK = True
 except ImportError:
     # Fallback to absolute imports (for when running scripts directly)
@@ -41,6 +44,11 @@ except ImportError:
 
 
 class CubeDetector:
+    """
+    Detects cubes using Intel RealSense camera or simulation.
+
+    Handles color-based detection in HSV space and retrieves depth information.
+    """
     def __init__(self, lower_bound=(100, 150, 0), upper_bound=(140, 255, 255)):
         """
         Initialize the CubeDetector with color thresholds.
@@ -136,11 +144,12 @@ class CubeDetector:
         Detect a blue cube in the image and return its position.
 
         Args:
-            color_image: BGR color image
-            depth_image: Depth image
+            color_image (numpy.ndarray): BGR color image.
+            depth_image (numpy.ndarray): Depth image (usually uint16).
 
         Returns:
-            tuple: (x, y, depth) coordinates of cube center, or None if not found
+            tuple or None: (x, y, depth) coordinates of cube center in pixels/meters,
+                        or None if not found.
         """
         if color_image is None or depth_image is None:
             return None
