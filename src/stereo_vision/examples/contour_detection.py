@@ -31,7 +31,8 @@ def main():
     _, thresh = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY)
 
     # Find contours
-    contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    contours, _ = cv2.findContours(
+        thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
     # Draw contours on original image
     img_color = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)

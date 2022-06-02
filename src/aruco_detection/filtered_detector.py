@@ -4,7 +4,11 @@ from collections import deque
 
 
 class FilteredArucoDetector:
-    def __init__(self, aruco_dict_name="DICT_4X4_50", marker_size=0.05, buffer_size=10):
+    def __init__(
+            self,
+            aruco_dict_name="DICT_4X4_50",
+            marker_size=0.05,
+            buffer_size=10):
         """
         Initialize the FilteredArucoDetector with temporal filtering.
 
@@ -54,8 +58,14 @@ class FilteredArucoDetector:
             self.pose_buffers[marker_id]["rvecs"].append(rvecs[i])
 
             # Calculate average pose from buffer
-            avg_tvec = np.mean(list(self.pose_buffers[marker_id]["tvecs"]), axis=0)
-            avg_rvec = np.mean(list(self.pose_buffers[marker_id]["rvecs"]), axis=0)
+            avg_tvec = np.mean(
+                list(
+                    self.pose_buffers[marker_id]["tvecs"]),
+                axis=0)
+            avg_rvec = np.mean(
+                list(
+                    self.pose_buffers[marker_id]["rvecs"]),
+                axis=0)
 
             filtered_tvecs.append(avg_tvec)
             filtered_rvecs.append(avg_rvec)
@@ -78,7 +88,8 @@ class FilteredArucoDetector:
         if corners is None or ids is None:
             return None, None
 
-        rvecs, tvecs = self.detector.estimate_pose(corners, camera_matrix, dist_coeffs)
+        rvecs, tvecs = self.detector.estimate_pose(
+            corners, camera_matrix, dist_coeffs)
 
         if rvecs is not None and tvecs is not None:
             filtered_tvecs, filtered_rvecs = self.apply_temporal_filter(

@@ -5,6 +5,7 @@ import os
 # Add src to path for proper imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
+
 def test_imports():
     """Test that all modules can be imported."""
     try:
@@ -18,6 +19,7 @@ def test_imports():
         from utils.image_utils import resize_image, convert_to_grayscale, apply_gaussian_blur
     except ImportError as e:
         pytest.fail(f"Import failed: {e}")
+
 
 def test_main_structure():
     """Test that main.py exists and has the expected structure."""

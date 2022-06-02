@@ -19,7 +19,8 @@ def create_stereo_test_images():
         cv2.line(img2, (i, 0), (i, height), (50, 50, 50), 1)
 
     # Draw features that will be shifted between images (simulating stereo)
-    features = [(150, 100), (300, 150), (450, 200), (200, 300), (400, 350), (100, 400)]
+    features = [(150, 100), (300, 150), (450, 200),
+                (200, 300), (400, 350), (100, 400)]
 
     for x, y in features:
         # Feature in left image
@@ -87,9 +88,8 @@ def main():
 
     # Add labels
     height, width = matched_img.shape[:2]
-    cv2.putText(
-        matched_img, "Left Image", (20, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2
-    )
+    cv2.putText(matched_img, "Left Image", (20, 30),
+                cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
     cv2.putText(
         matched_img,
         "Right Image",

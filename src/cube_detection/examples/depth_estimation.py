@@ -1,3 +1,4 @@
+from src.cube_detection.cube_detector import CubeDetector
 import cv2
 import numpy as np
 import pyrealsense2 as rs
@@ -5,8 +6,6 @@ import sys
 import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
-
-from src.cube_detection.cube_detector import CubeDetector
 
 
 def main():
@@ -30,10 +29,12 @@ def main():
             # Print depth information
             if cube_position:
                 cx, cy, depth = cube_position
-                print(f"Cube detected at ({cx}, {cy}) with depth {depth:.3f} meters")
+                print(
+                    f"Cube detected at ({cx}, {cy}) with depth {depth:.3f} meters")
 
             # Visualize detection
-            color_image = detector.visualize_detection(color_image, cube_position)
+            color_image = detector.visualize_detection(
+                color_image, cube_position)
 
             # Display the image
             cv2.imshow("Depth Estimation", color_image)

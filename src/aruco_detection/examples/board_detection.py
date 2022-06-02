@@ -54,7 +54,7 @@ def main():
                         cv2.drawFrameAxes(
                             frame, camera_matrix, dist_coeffs, rvec, tvec, 0.1
                         )
-                except:
+                except BaseException:
                     pass
 
             # Draw detected markers

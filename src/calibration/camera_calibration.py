@@ -15,12 +15,17 @@ class CameraCalibrator:
         """
         self.chessboard_size = chessboard_size
         self.square_size = square_size
-        self.criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.001)
+        self.criteria = (
+            cv2.TERM_CRITERIA_EPS +
+            cv2.TERM_CRITERIA_MAX_ITER,
+            30,
+            0.001)
 
         # Prepare object points (0,0,0), (1,0,0), (2,0,0) ....,(8,5,0)
-        self.objp = np.zeros((chessboard_size[0] * chessboard_size[1], 3), np.float32)
+        self.objp = np.zeros(
+            (chessboard_size[0] * chessboard_size[1], 3), np.float32)
         self.objp[:, :2] = np.mgrid[
-            0 : chessboard_size[0], 0 : chessboard_size[1]
+            0: chessboard_size[0], 0: chessboard_size[1]
         ].T.reshape(-1, 2)
         self.objp *= square_size
 
@@ -57,7 +62,8 @@ class CameraCalibrator:
             gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
             # Find chessboard corners
-            ret, corners = cv2.findChessboardCorners(gray, self.chessboard_size, None)
+            ret, corners = cv2.findChessboardCorners(
+                gray, self.chessboard_size, None)
 
             # If found, add object points, image points
             if ret:
@@ -70,7 +76,8 @@ class CameraCalibrator:
                 imgpoints.append(corners2)
 
                 # Draw and display corners
-                cv2.drawChessboardCorners(img, self.chessboard_size, corners2, ret)
+                cv2.drawChessboardCorners(
+                    img, self.chessboard_size, corners2, ret)
                 # Uncomment the next line to see the detected corners
                 # cv2.imshow('Calibration', img)
                 # cv2.waitKey(500)
@@ -84,8 +91,7 @@ class CameraCalibrator:
         # Calibrate camera
         try:
             ret, camera_matrix, dist_coeffs, rvecs, tvecs = cv2.calibrateCamera(
-                objpoints, imgpoints, gray.shape[::-1], None, None
-            )
+                objpoints, imgpoints, gray.shape[::-1], None, None)
 
             print(f"Calibration successful with {len(objpoints)} images")
             print(f"Reprojection error: {ret}")
@@ -104,7 +110,10 @@ class CameraCalibrator:
             dist_coeffs: Distortion coefficients
             filename: Output filename
         """
-        np.savez(filename, camera_matrix=camera_matrix, dist_coeffs=dist_coeffs)
+        np.savez(
+            filename,
+            camera_matrix=camera_matrix,
+            dist_coeffs=dist_coeffs)
         print(f"Calibration saved to {filename}")
 
     def load_calibration(self, filename):
@@ -155,7 +164,7 @@ class CameraCalibrator:
 
             # Crop the image
             x, y, w, h = roi
-            undistorted = undistorted[y : y + h, x : x + w]
+            undistorted = undistorted[y: y + h, x: x + w]
 
             return undistorted
         except Exception as e:

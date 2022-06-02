@@ -50,7 +50,8 @@ def create_stereo_pair_with_known_correspondences():
     P2 = np.hstack([np.eye(3), -t])
 
     # Project 3D points to image coordinates
-    pts1_hom = (K1 @ P1 @ np.hstack([points_3d, np.ones((points_3d.shape[0], 1))]).T).T
+    pts1_hom = (
+        K1 @ P1 @ np.hstack([points_3d, np.ones((points_3d.shape[0], 1))]).T).T
     pts2_hom = (
         K1 @ P2 @ np.hstack([points_3d, np.ones((points_3d.shape[0], 1))]).T
     ).T  # Using K1 for simplicity
@@ -131,13 +132,13 @@ def main():
         if i >= 10:  # Only draw first 10 connections for clarity
             break
         x1, y1 = int(p1[0]), int(p1[1])
-        x2, y2 = int(p2[0]) + img1.shape[1], int(p2[1])  # Offset for right image
+        # Offset for right image
+        x2, y2 = int(p2[0]) + img1.shape[1], int(p2[1])
         cv2.line(combined, (x1, y1), (x2, y2), (0, 100, 255), 1)
 
     # Add labels
-    cv2.putText(
-        combined, "Left Camera", (20, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2
-    )
+    cv2.putText(combined, "Left Camera", (20, 30),
+                cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
     cv2.putText(
         combined,
         "Right Camera",

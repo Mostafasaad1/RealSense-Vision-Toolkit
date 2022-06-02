@@ -7,6 +7,7 @@ import os
 # Add src to path for proper imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
+
 @pytest.fixture
 def sample_image():
     """Create a sample image for testing."""
@@ -14,6 +15,7 @@ def sample_image():
     image = np.zeros((100, 100, 3), dtype=np.uint8)
     image[:, :, 0] = 255  # Blue channel
     return image
+
 
 @pytest.fixture
 def sample_grayscale_image():

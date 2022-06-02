@@ -1,0 +1,229 @@
+[build-system]
+# Standard build system configuration for a pure Python package
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Project metadata
+name = "realsense-vision-toolkit"
+version = "0.1.0" # Or use dynamic versioning if preferred
+description = "A toolkit for computer vision tasks using Intel RealSense cameras."
+readme = "README.md"
+authors = [
+    {name = "Mostafa Saad", email = "mostafa.saad@ejust.edu.eg"}, # Replace with actual author
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.19.0",
+    "opencv-python>=4.5.0",
+    # Note: pyrealsense2 is often installed via pip or system packages
+    # Include it here if it's available on PyPI for your target environment,
+    # otherwise document it as an external dependency.
+    # "pyrealsense2>=2.50.0",
+    "robodk>=5.0.0; platform_system!='Linux' or platform_machine!='aarch64'", # Conditional install example
+    # Add other core dependencies here if any
+]
+
+[project.optional-dependencies]
+# Optional dependencies for development, testing, etc.
+dev = [
+    "pytest>=8.4.2",
+    "pytest-cov>=7.0.0",
+    "pylint>=3.3.8",
+    "mypy>=1.0",
+    "flake8>=7.3.0", # From ament-flake8 in testing.txt
+    # Consider adding type stubs if available for libraries like OpenCV
+    # "types-opencv", # Check if this or similar stubs exist and are helpful
+]
+# You can define other groups like 'docs', 'examples', etc.
+
+[project.urls]
+Homepage = "https://github.com/yourusername/RealSense-Vision-Toolkit" # Replace with actual URL
+Repository = "https://github.com/yourusername/RealSense-Vision-Toolkit"
+# Documentation = "..." # Add if you have docs
+
+[project.scripts]
+# Define command-line scripts if applicable
+# realsense-toolkit = "src.main:main" # Example
+
+# --- Tool Configurations ---
+
+# MyPy Configuration
+[tool.mypy]
+# Specify the path to your source code/packages
+mypy_path = "."
+# If you have namespace packages (unlikely here, but good to know)
+# explicit_package_bases = true
+# namespace_packages = true
+
+# Ignore missing imports for libraries without stubs or installed libraries
+# Be selective if possible, but this is a common catch-all
+# For a large project, consider ignoring specific untyped libraries instead
+# See https://mypy.readthedocs.io/en/stable/config_file.html#confval-ignore_missing_imports
+ignore_missing_imports = true
+# Or, more selectively (uncomment and adjust if preferred):
+# [[tool.mypy.overrides]]
+# module = [
+#     "pyrealsense2",
+#     "robodk.*",
+#     # Add other untyped libraries here
+# ]
+# ignore_missing_imports = true
+
+# Show more detailed information (optional, helpful for debugging)
+# verbose = 0
+
+# Specify Python version if needed
+python_version = "3.8"
+
+# Per-module settings can go here if needed
+# [[tool.mypy.overrides]]
+# module = "some.untyped.library.*"
+# ignore_errors = true
+
+# Pylint Configuration
+[tool.pylint.master]
+# Use multiple processes to speed up Pylint.
+jobs = 1 # Set to number of CPU cores if desired, but 1 is safer for consistent results
+
+# Load plugins (if any specific ones are used)
+# load-plugins = # e.g., pylint.extensions.docparams
+
+[tool.pylint.basic]
+# Good variable names which should always be accepted
+good-names = ["i", "j", "k", "x", "y", "z", "id", "db", "_", "fp"] # Add project-specific short names if needed
+# Regular expression matching correct module names
+module-naming-style = "snake_case"
+# Regular expression matching correct constant names
+const-naming-style = "UPPER_CASE"
+
+[tool.pylint.format]
+# Maximum number of characters on a single line.
+max-line-length = 100 # Matches Pylint default and common style (C0301)
+# String used as indentation unit. This is usually "    " (4 spaces) or "\t" (1 tab).
+indent-string = "    "
+
+[tool.pylint.design]
+# Maximum number of arguments for function / method
+max-args = 10 # Increased from default 5 if needed by project
+# Maximum number of locals for function / method body
+max-locals = 20 # Increased from default 15 if needed by project (addresses R0914)
+# Maximum number of statements in function / method body
+max-statements = 60 # Increased from default 50 if needed by project (addresses R0915)
+# Maximum number of branches in function / method body
+max-branches = 15 # Increased from default 12 if needed by project (addresses R0912)
+# Maximum number of return / yield statements in function / method body
+max-returns = 6
+# Maximum number of attributes for a class (see R0902).
+max-attributes = 10 # Increased from default 7 if needed
+# Minimum number of public methods for a class (see R0903).
+min-public-methods = 1 # Decreased from default 2 if simple data classes are used
+# Maximum number of parents (see R0901).
+max-parents = 7
+
+[tool.pylint.classes]
+# List of method names used to declare (i.e. assign) instance attributes.
+defining-attr-methods = ["__init__", "__new__", "setUp", "__post_init__"]
+
+[tool.pylint.imports]
+# Deprecated modules which should not be used, separated by a comma
+deprecated-modules = ["regsub", "TERMIOS", "Bastion", "rexec"]
+
+[tool.pylint.exceptions]
+# Exceptions that will emit a warning when caught.
+overgeneral-exceptions = ["builtins.BaseException", "builtins.Exception"] # This is W0703, W0718
+
+[tool.pylint.similarities]
+# Minimum lines number of a similarity.
+min-similarity-lines = 4
+# Ignore comments when computing similarities.
+ignore-comments = true
+# Ignore docstrings when computing similarities.
+ignore-docstrings = true
+# Ignore imports when computing similarities.
+ignore-imports = false
+
+[tool.pylint.TYPECHECK]
+ignored-modules = ["cv2", "cv2.cv2"]
+generated-members = ["cv2.*"]
+
+# Pytest Configuration
+[tool.pytest.ini_options]
+# Directories that are not visited by pytest collector
+testpaths = ["tests"]
+# Default markers to add to pytest
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+]
+# Extra command line options
+addopts = [
+    "-ra", # Show extra test summary info for failed/skipped tests
+    "--strict-markers", # Raise error if marker is not registered
+    "--strict-config", # Raise error if pytest.ini is invalid
+    # "--cov=src", # Uncomment to enable coverage reporting for 'src' directory
+    # "--cov-report=term-missing", # Uncomment for terminal coverage report
+    # "--cov-report=html", # Uncomment to generate HTML coverage report
+]
+
+# Coverage.py Configuration (if using pytest-cov)
+[tool.coverage.run]
+# Source directory to measure coverage for
+source = ["src"]
+# Omit files/directories from coverage
+omit = [
+    "*/tests/*",
+    "*/venv/*",
+    "*/__pycache__/*",
+    "*/setup.py",
+    # Add other files/directories to omit if needed
+]
+
+[tool.coverage.report]
+# Regexes for lines to exclude from consideration
+exclude_lines = [
+    # Have to re-enable the standard pragma
+    "pragma: no cover",
+
+    # Don't complain about missing debug-only code:
+    "def __repr__",
+    "if self.debug:",
+
+    # Don't complain if tests don't hit defensive assertion code:
+    "raise AssertionError",
+    "raise NotImplementedError",
+
+    # Don't complain if non-runnable code isn't run:
+    "if 0:",
+    "if __name__ == .__main__.:",
+
+    # Don't complain about abstract methods, they aren't run:
+    "@(abc.)?abstractmethod",
+]
+
+# Flake8 Configuration (if using flake8)
+# Note: Flake8 doesn't read pyproject.toml by default in older versions.
+# You might need a separate .flake8 or setup.cfg file, or use a newer flake8 version that supports it.
+# [tool.flake8]
+# max-line-length = 100
+# extend-ignore = [
+#     "E203", # Whitespace before ':', handled by black
+#     "W503", # Line break before binary operator, handled by black
+# ]
+# per-file-ignores = [
+#     "__init__.py:F401", # Ignore unused imports in __init__.py
+# ]

@@ -1,13 +1,12 @@
+from src.stereo_vision.stereo_matcher import StereoMatcher
+from src.aruco_detection.aruco_detector import ArucoDetector
+from src.cube_detection.cube_detector import CubeDetector
 import cv2
 import numpy as np
 import sys
 import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "src"))
-
-from src.cube_detection.cube_detector import CubeDetector
-from src.aruco_detection.aruco_detector import ArucoDetector
-from src.stereo_vision.stereo_matcher import StereoMatcher
 
 
 def create_demo_scene(mode="cube"):
@@ -47,7 +46,8 @@ def create_demo_scene(mode="cube"):
         objects = [(200, 150), (400, 200), (300, 300)]
         for x, y in objects:
             cv2.circle(img_left, (x, y), 20, (0, 255, 0), -1)
-            cv2.circle(img_right, (x - 15, y), 20, (0, 255, 0), -1)  # 15px disparity
+            cv2.circle(img_right, (x - 15, y), 20,
+                       (0, 255, 0), -1)  # 15px disparity
 
         return (img_left, img_right), None
 
@@ -104,7 +104,8 @@ def main():
                     )
 
                 # Cube detection
-                cube_position = cube_detector.detect_cube(color_image, depth_image)
+                cube_position = cube_detector.detect_cube(
+                    color_image, depth_image)
                 color_image = cube_detector.visualize_detection(
                     color_image, cube_position
                 )
@@ -122,7 +123,8 @@ def main():
                 color_image, _ = create_demo_scene("aruco")
 
                 # ArUco detection
-                corners, ids, rejected = aruco_detector.detect_markers(color_image)
+                corners, ids, rejected = aruco_detector.detect_markers(
+                    color_image)
                 color_image = aruco_detector.visualize_markers(
                     color_image, corners, ids, camera_matrix, dist_coeffs
                 )
@@ -140,7 +142,8 @@ def main():
                 (img_left, img_right), _ = create_demo_scene("stereo")
 
                 # Stereo matching
-                disparity = stereo_matcher.compute_disparity(img_left, img_right)
+                disparity = stereo_matcher.compute_disparity(
+                    img_left, img_right)
                 if disparity is not None:
                     color_image = stereo_matcher.visualize_disparity(disparity)
                     # Add original left image on top

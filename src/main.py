@@ -1,12 +1,11 @@
+from robot_controller import RobotController
+from cube_detection.cube_detector import CubeDetector
 import cv2
 import time
 import sys
 import os
 
 sys.path.append(os.path.dirname(__file__))
-
-from cube_detection.cube_detector import CubeDetector
-from robot_controller import RobotController
 
 
 def main():
@@ -51,7 +50,8 @@ def main():
                 )
 
             # Visualize detection
-            color_frame = cube_detector.visualize_detection(color_frame, cube_position)
+            color_frame = cube_detector.visualize_detection(
+                color_frame, cube_position)
 
             # Display frame
             cv2.imshow("RealSense Vision Toolkit", color_frame)

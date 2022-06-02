@@ -25,18 +25,20 @@ except ImportError:
         parent_dir = os.path.dirname(current_dir)
         grandparent_dir = os.path.dirname(parent_dir)
         sys.path.extend([parent_dir, grandparent_dir])
-        
+
         from config.settings import SIMULATE_HARDWARE
         from src.utils.image_utils import convert_to_grayscale
     except ImportError:
         # Final fallback - use defaults
         SIMULATE_HARDWARE = True
+
         def convert_to_grayscale(image):
             if image is None:
                 return None
             if len(image.shape) == 3:
                 return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
             return image
+
 
 class CubeDetector:
     def __init__(self, lower_bound=(100, 150, 0), upper_bound=(140, 255, 255)):
@@ -58,8 +60,10 @@ class CubeDetector:
             try:
                 self.pipeline = rs.pipeline()
                 self.config = rs.config()
-                self.config.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 30)
-                self.config.enable_stream(rs.stream.depth, 640, 480, rs.format.z16, 30)
+                self.config.enable_stream(
+                    rs.stream.color, 640, 480, rs.format.bgr8, 30)
+                self.config.enable_stream(
+                    rs.stream.depth, 640, 480, rs.format.z16, 30)
                 self.pipeline.start(self.config)
             except Exception as e:
                 print(f"Warning: Could not start RealSense camera: {e}")
@@ -103,7 +107,8 @@ class CubeDetector:
         """Simulate a frame for testing without hardware."""
         # Create a simulated scene with a blue cube
         color_image = np.zeros((480, 640, 3), dtype=np.uint8)
-        depth_image = np.full((480, 640), 1000, dtype=np.uint16)  # 1 meter depth
+        depth_image = np.full(
+            (480, 640), 1000, dtype=np.uint16)  # 1 meter depth
 
         # Add some background
         color_image[100:400, 100:500] = [50, 50, 50]  # Gray background
@@ -112,16 +117,16 @@ class CubeDetector:
         cube_x, cube_y = 300, 200
         cube_size = 80
         color_image[
-            cube_y - cube_size // 2 : cube_y + cube_size // 2,
-            cube_x - cube_size // 2 : cube_x + cube_size // 2,
+            cube_y - cube_size // 2: cube_y + cube_size // 2,
+            cube_x - cube_size // 2: cube_x + cube_size // 2,
         ] = [
             255,
             0,
             0,
         ]  # Blue in BGR
         depth_image[
-            cube_y - cube_size // 2 : cube_y + cube_size // 2,
-            cube_x - cube_size // 2 : cube_x + cube_size // 2,
+            cube_y - cube_size // 2: cube_y + cube_size // 2,
+            cube_x - cube_size // 2: cube_x + cube_size // 2,
         ] = 800  # Closer depth
 
         return color_image, depth_image
@@ -171,9 +176,8 @@ class CubeDetector:
                     cy = y + h // 2
 
                     # Get depth at centroid (convert to meters)
-                    depth = (
-                        depth_image[cy, cx] * 0.001 if not self.use_simulation else 0.8
-                    )
+                    depth = (depth_image[cy, cx] *
+                             0.001 if not self.use_simulation else 0.8)
 
                     return (cx, cy, depth)
 
@@ -198,9 +202,8 @@ class CubeDetector:
             # Draw circle at cube center
             cv2.circle(color_image, (cx, cy), 15, (0, 0, 255), 3)
             # Draw rectangle around cube
-            cv2.rectangle(
-                color_image, (cx - 40, cy - 40), (cx + 40, cy + 40), (0, 255, 0), 2
-            )
+            cv2.rectangle(color_image, (cx - 40, cy - 40),
+                          (cx + 40, cy + 40), (0, 255, 0), 2)
             # Draw depth text
             cv2.putText(
                 color_image,
@@ -224,8 +227,10 @@ class CubeDetector:
 
     def __del__(self):
         """Clean up the RealSense pipeline."""
-        if hasattr(self, "pipeline") and self.pipeline and not self.use_simulation:
+        if hasattr(
+                self,
+                "pipeline") and self.pipeline and not self.use_simulation:
             try:
                 self.pipeline.stop()
-            except:
+            except BaseException:
                 pass

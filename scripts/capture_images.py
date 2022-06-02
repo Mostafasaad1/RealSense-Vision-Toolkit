@@ -4,8 +4,11 @@ import os
 
 
 def create_calibration_board(
-    output_path="calibration_board.png", chessboard_size=(9, 6), square_size=100
-):
+        output_path="calibration_board.png",
+        chessboard_size=(
+            9,
+            6),
+        square_size=100):
     """
     Create a chessboard pattern for camera calibration.
 
@@ -62,7 +65,8 @@ def create_test_scene(output_path="test_scene.png"):
         # Yellow ellipse
         ("ellipse", (0, 255, 255), (200, 350, 60, 30, 45)),
         # Purple polygon
-        ("polygon", (255, 0, 255), [(500, 100), (550, 120), (530, 170), (480, 150)]),
+        ("polygon", (255, 0, 255), [(500, 100),
+         (550, 120), (530, 170), (480, 150)]),
     ]
 
     for shape_type, color, params in shapes:
@@ -100,7 +104,8 @@ def main():
     os.makedirs("test_data", exist_ok=True)
 
     # Create calibration board
-    calibration_img = create_calibration_board("test_data/calibration_board.png")
+    calibration_img = create_calibration_board(
+        "test_data/calibration_board.png")
 
     # Create test scene
     test_img = create_test_scene("test_data/test_scene.png")

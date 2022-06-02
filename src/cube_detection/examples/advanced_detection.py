@@ -1,3 +1,4 @@
+from src.cube_detection.cube_detector import CubeDetector
 import cv2
 import numpy as np
 import pyrealsense2 as rs
@@ -5,8 +6,6 @@ import sys
 import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
-
-from src.cube_detection.cube_detector import CubeDetector
 
 
 class AdvancedCubeDetector:
@@ -26,7 +25,8 @@ class AdvancedCubeDetector:
                     continue
 
                 # Detect cube
-                cube_position = self.detector.detect_cube(color_image, depth_image)
+                cube_position = self.detector.detect_cube(
+                    color_image, depth_image)
 
                 # Visualize detection
                 color_image = self.detector.visualize_detection(
